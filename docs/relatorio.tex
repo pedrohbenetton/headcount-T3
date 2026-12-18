@@ -1,0 +1,344 @@
+% RELATORIO DO TRABALHO T3
+% Aplicacoes de IA Generativa (1004767) - 2026/2
+%
+% COMO PREENCHER:
+% 1. Em \resposta{orientacao}{}, escreva o conteudo no SEGUNDO argumento.
+% 2. Em promptbloco, substitua o texto de exemplo pelo prompt realmente usado.
+%    O ambiente aceita caracteres especiais como %, _, #, &, $, { e }.
+% 3. Acrescente/remova linhas nas tabelas conforme o projeto real.
+% 4. Imagens opcionais podem ser inseridas com \figurarelatorio{arquivo}{legenda}.
+% 5. Use \url{https://...} para links. Nao exponha tokens ou senhas.
+% 6. Ao concluir, altere \rascunhotrue para \rascunhofalse e remova
+%    prompts de exemplo, blocos vazios e linhas nao utilizadas.
+
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=24mm,headheight=15pt,headsep=10mm,footskip=11mm]{geometry}
+\usepackage{amssymb,microtype,xcolor,tabularx,xltabular,array,booktabs,enumitem,graphicx,needspace,lastpage,fancyhdr,titlesec,hyperref,tcolorbox,etoolbox,fvextra}
+\tcbuselibrary{breakable}
+
+\definecolor{deepblue}{HTML}{26465F}
+\definecolor{tealblue}{HTML}{36798A}
+\definecolor{linegray}{HTML}{CED8DF}
+\definecolor{notegray}{HTML}{637483}
+\hypersetup{colorlinks=true,urlcolor=tealblue,linkcolor=tealblue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlist[itemize]{leftmargin=*,topsep=3pt,itemsep=1pt}
+\setlist[enumerate]{leftmargin=*,topsep=3pt,itemsep=2pt}
+\titleformat{\section}{\large\bfseries\color{deepblue}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{tealblue}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Aplicações de IA Generativa --- 1004767}
+\fancyhead[R]{\small Trabalhos práticos}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[C]{\small\thepage\ / \pageref{LastPage}}
+\renewcommand{\footrulewidth}{0pt}
+\emergencystretch=2em
+
+% Mude para \rascunhofalse ao finalizar. Orientacoes e campos sem resposta desaparecem.
+\newif\ifrascunho
+\rascunhofalse
+\newcommand{\cabecalho}[2]{%
+  \begin{center}
+    {\small\bfseries UNIVERSIDADE FEDERAL DE SÃO CARLOS}\\[10pt]
+    {\Large\bfseries\color{deepblue} #1}\\[4pt]
+    {\large\color{tealblue} #2}\\[5pt]
+    {\small Aplicações de IA Generativa (1004767) --- 2026/2}
+  \end{center}\vspace{5pt}\hrule\vspace{9pt}
+}
+\newcommand{\orientacao}[1]{\ifrascunho{\small\itshape\color{notegray}#1}\par\fi}
+\newcommand{\resposta}[2]{\ifstrempty{#2}{\ifrascunho\textcolor{notegray}{\textit{[#1]}}\fi}{#2}}
+\newtcolorbox{caixatexto}{breakable,colback=white,colframe=linegray,boxrule=0.45pt,arc=0mm,left=8pt,right=8pt,top=7pt,bottom=7pt,before skip=5pt,after skip=7pt}
+\DefineVerbatimEnvironment{promptbloco}{Verbatim}{fontsize=\small,breaklines=true,breakanywhere=true,frame=single,rulecolor=\color{linegray},framesep=2.5mm}
+\newcommand{\figurarelatorio}[2]{%
+  \IfFileExists{#1}{%
+    \begin{center}\includegraphics[width=0.9\linewidth,height=0.36\textheight,keepaspectratio]{#1}\par{\small\color{notegray}#2}\end{center}
+  }{%
+    \ifrascunho\begin{tcolorbox}[colback=white,colframe=linegray,boxrule=0.45pt,arc=0mm,height=28mm,halign=center,valign=center]
+    \textcolor{notegray}{\small Insira a figura em \texttt{\detokenize{#1}}.\\#2}\end{tcolorbox}\fi
+  }%
+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newenvironment{registro}[1]{%
+  \Needspace{9\baselineskip}\subsection{Registro #1: interação, avaliação e refinamento}
+  \orientacao{Selecione uma interação real e relevante. Identifique arquivos fornecidos, versões de prompts, avaliação e decisões humanas. Se não houve revisão, justifique a aceitação e remova o segundo prompt.}
+}{}
+
+\begin{document}
+\cabecalho{Trabalho T3 - Relatório}{IA Generativa para Desenvolvimento de Software}
+
+\textbf{Nome da aplicação:} Headcount --- sistema de visualização do quadro de colaboradores (somente leitura).\par
+\textbf{Código-fonte / repositório:} arquivo compactado do projeto entregue junto com este relatório. Na raiz ficam \texttt{README.md}, \texttt{PROJETO.md}, \texttt{docker-compose.yml}, \texttt{.env.example} e as pastas \texttt{app/}, \texttt{seed/}, \texttt{db/}, \texttt{registros/} e \texttt{docs/}.\par
+\textbf{Arquivos e evidências complementares:} \texttt{registros/prompts.md} (registro literal das 11 interações com a IA, com avaliações e decisões); \texttt{registros/evidencias/} (9 capturas de tela, saídas completas dos testes e medição de desempenho); testes automatizados em \texttt{app/tests/} (Vitest, 143 testes) e \texttt{seed/tests/} (pytest, 19 testes).
+
+\section{Equipe e contribuições}
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{xltabular}{\linewidth}{@{}p{0.15\linewidth}p{0.29\linewidth}Y@{}}
+\toprule RA & Nome completo & Responsabilidades e contribuições\\\midrule
+\endfirsthead\toprule RA & Nome completo & Responsabilidades e contribuições\\\midrule\endhead
+834368 & Pedro Henrique Benetton Comisso & Camada de dados e infraestrutura: \texttt{docker-compose.yml}, esquema do banco (\texttt{db/init/}), usuário somente leitura e a configuração do Docker na máquina de desenvolvimento (passo 1). Gerador de dados fictícios (\texttt{seed/}), seus 19 testes e a inspeção que levou às correções dos telefones e das transferências (passo 2). Painel de KPIs (Tela 3: \texttt{lib/kpis.ts}, \texttt{consultas/kpis.ts}, gráficos), incluindo a investigação do pico artificial de admissões no seed (passo 6). Medição de desempenho (RNF03). No relatório: seções 5, 9 (testes de dados e KPIs) e 12. \\\midrule
+832613 & Guilherme Vinícius da Silva Marques & Definição do problema e levantamento de requisitos (RF01--RF20 e RF-NI01--RF-NI12), incluindo a correção de escopo da Interação 1, e revisão da arquitetura no \texttt{PROJETO.md}. Esqueleto Next.js e funções puras de formatação e cálculo (passo 3). Tela 1, lista e filtros (passo 4), e Tela 2, ficha do colaborador (passo 5), com a verificação no navegador. README, teste de instalação do zero, evidências e o registro de prompts (passo 7). No relatório: seções 2--4, 6--8, 10, 11 e 13. \\
+\bottomrule\end{xltabular}}
+A ideia inicial e a aprovação de cada passo (registradas como ``Seguir'' em \texttt{registros/prompts.md}) foram feitas pela dupla em conjunto, com a revisão do resultado na tela antes de liberar o passo seguinte.
+
+\section{Problema, proposta e objetivos}
+\textbf{Problema ou necessidade:}\par
+Em empresas de médio porte, os dados de pessoal costumam ficar espalhados entre planilhas e o sistema de folha. Perguntas simples, como ``quantas pessoas ativas tem o departamento X?'', ``quem é o gestor de fulano?'' ou ``qual foi o turnover do último ano?'', exigem cruzar arquivos à mão, o que é lento e sujeito a erros de critério (por exemplo, contar ou não um desligado).\par
+\textbf{Público-alvo e cenário de uso:}\par
+A equipe de RH / People Analytics e os gestores que consultam o quadro de pessoal. Tarefa típica: uma analista filtra os colaboradores ativos de Tecnologia em regime remoto, abre a ficha de um deles para ver o gestor e o histórico de cargos e depois consulta no painel o turnover do departamento nos últimos 12 meses.\par
+\textbf{Objetivo da aplicação:}\par
+Oferecer uma aplicação web somente leitura com três telas: (1) lista de colaboradores com busca, filtros combináveis, ordenação e paginação; (2) ficha do colaborador com todos os dados, idade, tempo de casa, gestor, subordinados e histórico de movimentações; (3) painel de indicadores de headcount com filtros de período, departamento e unidade.\par
+\textbf{Escopo da versão entregue:}\par
+\emph{Incluído:} as três telas (RF01--RF20) sobre um banco PostgreSQL populado com 1.000 colaboradores \textbf{fictícios}, gerados por um script Python determinístico, tudo executável com \texttt{docker compose up}. \emph{Excluído por decisão da equipe:} as funções de escrita (cadastro, edição, promoção, desligamento, férias), autenticação e perfis, auditoria, importação e exportação, foto, organograma e integração com a folha (RF-NI01--RF-NI12). Elas foram especificadas no \texttt{PROJETO.md} (seção 4) com o comportamento esperado, mas não implementadas, para concentrar o tempo em menos funcionalidades corretas, testadas e documentadas, como recomenda a descrição do trabalho.
+
+\section{Planejamento e evolução do projeto}
+\textbf{Alternativas consideradas e decisão de escopo:}\par
+A ideia (sistema de headcount), a pilha (Next.js + TypeScript, PostgreSQL, Python para os dados, Docker) e o recorte (apenas visualização) foram definidos pela equipe antes de usar a IA. As alternativas avaliadas a seguir foram técnicas e vieram da etapa de arquitetura, propostas pela IA e aprovadas pela equipe: SQL puro com o driver \texttt{pg} em vez de um ORM (o sistema só lê e os KPIs são agregações); Docker Compose com três containers (banco, carga e aplicação) em vez de ``uma única imagem'', como a equipe havia sugerido no primeiro prompt, porque a carga roda uma vez e termina; e, nos KPIs históricos, usar o departamento atual da pessoa em vez de reconstruir o histórico de lotação, uma simplificação documentada. A implementação das funções de escrita foi descartada: exigiria validação, autenticação e auditoria, o que ampliaria o escopo sem possibilidade de testar tudo no prazo.\par
+\textbf{Estratégia de desenvolvimento:}\par
+O processo seguiu as etapas da descrição do T3, com um documento de contexto único (\texttt{PROJETO.md}) construído de forma incremental: primeiro só os requisitos; depois, já aprovados, a arquitetura (seções 5 a 11), que inclui uma ordem de implementação em 7 passos. Cada passo foi implementado, testado e mostrado à equipe antes do próximo. Não houve versões V1/V2 do produto inteiro: o sistema cresceu passo a passo sobre a mesma base, e as correções foram feitas dentro do passo em que surgiram (inclusive uma correção no seed durante o passo 6).
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\linewidth}{@{}p{0.16\linewidth}Y p{0.23\linewidth}p{0.23\linewidth}@{}}
+\toprule Etapa / versão & Objetivo e entrega prevista & Apoio de IA & Resultado ou decisão da equipe\\\midrule
+\endfirsthead\toprule Etapa / versão & Objetivo e entrega prevista & Apoio de IA & Resultado ou decisão da equipe\\\midrule\endhead
+Contexto (Int.\ 0) & Entender o enunciado e o modelo de relatório & Leitura dos PDFs em \texttt{docs/} e resumo & Resumo conferido e aceito \\\midrule
+Requisitos (Int.\ 1) & RF das três telas e RF-NI fora do escopo & Redação de RF01--RF20 com critérios de aceitação & 1ª versão adiantou etapas; a equipe pediu incrementalidade; a 2ª versão foi aprovada \\\midrule
+Arquitetura (Int.\ 2) & Tecnologias, modelo de dados, pastas, ordem de implementação & Seções 5--11 do \texttt{PROJETO.md} & Aprovada sem alterações \\\midrule
+Passos 1--2 (Int.\ 3--4) & Banco em Docker; gerador de dados fictícios & Esquema SQL, seed Python, 19 testes & Aprovados; 2 problemas de dados corrigidos após inspeção \\\midrule
+Passo 3 (Int.\ 5) & Esqueleto Next.js e funções puras & Código, Dockerfile, 57 testes & Aprovado; \texttt{cacheComponents} desligado para cumprir o RF16 \\\midrule
+Passos 4--6 (Int.\ 6--8) & Telas 1, 2 e 3 & Código, testes com oráculo, verificação no navegador & Aprovados; pico artificial de admissões corrigido no seed \\\midrule
+Passo 7 (Int.\ 9) & Desempenho, README, instalação do zero, evidências & Medições, README, capturas & Aprovado; 2 ajustes vistos nas capturas \\\midrule
+Relatório (Int.\ 10) & Este documento & Redação a partir do log e das evidências & Revisado pela equipe \\
+\bottomrule\end{xltabular}}
+
+\section{Requisitos funcionais e critérios de aceitação}
+Os critérios completos estão no \texttt{PROJETO.md}, seção 3. Os requisitos não funcionais (RNF01--RNF07: execução com um comando, dados fictícios, tempo de resposta abaixo de 1\,s com 5.000 colaboradores, somente leitura, consultas parametrizadas, interface em pt-BR e testes automatizados) estão na seção 10 do mesmo documento.
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\linewidth}{@{}p{0.08\linewidth}Y p{0.40\linewidth}@{}}
+\toprule ID & Requisito funcional & Critério de aceitação verificável\\\midrule
+\endfirsthead\toprule ID & Requisito funcional & Critério de aceitação verificável\\\midrule\endhead
+\multicolumn{3}{@{}l}{\textbf{Tela 1 --- Lista de colaboradores (\texttt{/colaboradores})}}\\\midrule
+RF01 & Tabela paginada com matrícula, nome, cargo, departamento, unidade, contrato, status e admissão & Ao abrir, no máximo 25 linhas por página, e o total de registros é exibido \\\midrule
+RF02 & Busca por nome, matrícula ou e-mail, sem diferenciar maiúsculas e acentos & ``joao'' encontra ``João''; uma matrícula exata retorna só aquela pessoa \\\midrule
+RF03 & Filtros combináveis: departamento, cargo, nível, unidade, UF, gestor, status, contrato, regime, gênero e intervalo de admissão & Filtros diferentes combinam com E; valores do mesmo filtro, com OU \\\midrule
+RF04 & Por padrão, os desligados ficam ocultos & Sem filtros, nenhum registro Desligado aparece \\\midrule
+RF05 & Ordenação por qualquer coluna, ascendente ou descendente & Clicar em ``Admissão'' ordena por data; um segundo clique inverte \\\midrule
+RF06 & Paginação com 25, 50 ou 100 por página & Uma página fora do intervalo leva à última página válida \\\midrule
+RF07 & Estado da lista na URL & Abrir a URL copiada reproduz a mesma lista \\\midrule
+RF08 & ``Limpar filtros'' e indicação dos filtros ativos & Após limpar, volta ao estado do RF04 \\\midrule
+RF09 & Estado vazio com mensagem e atalho para limpar & Uma busca inexistente mostra a mensagem, não uma tabela vazia \\\midrule
+RF10 & Clicar na linha abre a ficha & Leva a \texttt{/colaboradores/\{id\}} da pessoa correta \\\midrule
+\multicolumn{3}{@{}l}{\textbf{Tela 2 --- Ficha (\texttt{/colaboradores/\{id\}})}}\\\midrule
+RF11 & Ficha em seções: pessoais, contato, contratuais, organização, remuneração & Cada dado aparece uma vez; campos vazios aparecem como ``---'' \\\midrule
+RF12 & CPF mascarado (\texttt{***.456.789-**}) & Nenhuma ficha mostra o CPF completo \\\midrule
+RF13 & Idade e tempo de casa, até hoje ou até o desligamento & Admissão em 2020-01-15 e referência em 2026-12-17 dão ``6 anos e 11 meses'' \\\midrule
+RF14 & Gestor e subordinados diretos com links & Os links levam às fichas certas; o topo da hierarquia mostra ``---'' \\\midrule
+RF15 & Linha do tempo das movimentações, da mais recente para a mais antiga & A primeira cronológica é a Admissão; num desligado, a mais recente é o Desligamento \\\midrule
+RF16 & Id inexistente ou inválido dá ``Colaborador não encontrado'' & \texttt{/999999} e \texttt{/abc} respondem HTTP 404, sem erro de servidor \\\midrule
+RF17 & ``Voltar para a lista'' preserva os filtros & Volta à mesma URL de filtros de origem \\\midrule
+\multicolumn{3}{@{}l}{\textbf{Tela 3 --- Painel de KPIs (\texttt{/kpis})}}\\\midrule
+RF18 & Filtros de período (padrão: 12 meses), departamento e unidade, aplicados a todo o painel & Com um departamento escolhido, o headcount confere com a lista (RF03) com o mesmo filtro \\\midrule
+RF19 & Cartões: headcount ativo, admissões, desligamentos, turnover, tempo médio de casa e salário médio & Turnover $=((\mathrm{adm}+\mathrm{desl})/2)/\overline{\mathrm{HC}}\times 100$, com a média dos fins de mês; confere com o cálculo de referência \\\midrule
+RF20 & 8 gráficos: evolução, admissões $\times$ desligamentos, departamento, contrato, regime, gênero, faixa etária e tempo de casa & Cada distribuição soma o headcount ativo; um período sem dados mostra mensagem, sem erro \\
+\bottomrule
+\end{xltabular}}
+
+\section{Arquitetura e tecnologias}
+O \texttt{PROJETO.md} (raiz do projeto) é o documento de contexto. Ele especifica o problema e o escopo (seções 1--2), os requisitos (3--4), as tecnologias com justificativas (5), o fluxo de dados (6), a estrutura de pastas com responsabilidades e RFs (7), o modelo de dados (8), as regras de cálculo, como data de referência e headcount histórico (8), os requisitos do seed (9), os RNFs (10) e a ordem de implementação (11). Também registra as decisões tomadas em cada passo.\par
+\textbf{Linguagens, bibliotecas e plataforma:}\par
+TypeScript 5.9 com Next.js 16.5.3 (App Router) e React 19.3.1, em Node 24 no container; Tailwind CSS 4.3.3; Recharts 3.11.3 para os gráficos; \texttt{pg} 8.23.1 para acessar o banco. PostgreSQL 17 com a extensão \texttt{unaccent}. Python 3.12 com Faker 40.83.0 (\texttt{pt\_BR}) e psycopg 3.3.10. Testes com Vitest 5.1.2 e pytest 9.2.0. Docker 29.10 com Compose 5.8. A pilha principal foi escolhida pela equipe. Os \emph{Server Components} do Next consultam o banco direto no servidor, sem uma API REST separada; o SQL puro deixa o esquema em um único arquivo, compartilhado com o script Python; e o Compose atende ao requisito de reprodutibilidade.\par
+\textbf{Visão geral da arquitetura e integração:}\par
+São três serviços no \texttt{docker-compose.yml}: \texttt{db} (PostgreSQL, que cria o esquema e um usuário somente leitura na primeira subida), \texttt{seed} (script Python que apaga e recarrega os dados fictícios e termina) e \texttt{app} (Next.js), que só sobe depois que o seed termina com sucesso. Fluxo de uma requisição: o navegador pede uma URL, cujo estado (filtros, ordem, página) vai na \emph{query string}; a página, um Server Component, valida os parâmetros com funções puras (\texttt{lib/filtros.ts}, \texttt{lib/kpis.ts}), executa consultas SQL parametrizadas (\texttt{lib/consultas/}) com o usuário \texttt{headcount\_leitura} e devolve HTML. Só os gráficos rodam no cliente, recebendo dados já agregados. Os formulários usam GET, então o sistema não tem nenhuma rota de escrita.
+
+Na tabela, \texttt{lib/}, \texttt{app/} e \texttt{components/} ficam dentro de \texttt{app/src/}.
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\linewidth}{@{}p{0.27\linewidth}Y p{0.22\linewidth}p{0.15\linewidth}@{}}
+\toprule Caminho / componente & Responsabilidade e interface & Dependências principais & Requisitos (RF)\\\midrule
+\endfirsthead\toprule Caminho / componente & Responsabilidade e interface & Dependências principais & Requisitos (RF)\\\midrule\endhead
+\texttt{db/init/} \texttt{01\_schema.sql}, \texttt{02\_usuarios.sh} & Enums, tabelas com CHECKs, índices (inclusive \texttt{f\_unaccent} para a busca), usuário somente leitura & PostgreSQL 17, \texttt{unaccent} & RF02, RNF04 \\\midrule
+\texttt{seed/} \texttt{gerar\_dados.py} & \texttt{gerar(qtd, seed, data\_ref)} (pura) e \texttt{inserir(conn, dados)} (TRUNCATE + COPY): hierarquia, contratos, movimentações coerentes & Faker, psycopg, esquema & RF-S01--S04, RNF02 \\\midrule
+\texttt{lib/db.ts}, \texttt{lib/config.ts} & Pool de conexões e \texttt{consultar(sql, params)}; data de referência & \texttt{pg}, variáveis de ambiente & RNF05 \\\midrule
+\texttt{lib/formatacao.ts}, \texttt{lib/calculos.ts}, \texttt{lib/escalas.ts} & Funções puras: CPF mascarado, datas, moeda, tempo de casa, idade, turnover, faixas, marcações de eixo & --- & RF12, RF13, RF19, RF20 \\\midrule
+\texttt{lib/filtros.ts}, \texttt{lib/consultas/} \texttt{colaboradores.ts} & URL $\leftrightarrow$ filtros validados (URL canônica); WHERE parametrizado, ordenação por lista fechada, paginação & \texttt{db.ts}, \texttt{dominios.ts} & RF01--RF09 \\\midrule
+\texttt{lib/consultas/ficha.ts} & \texttt{idDaUrl}, \texttt{buscarFicha}: pessoa, gestor, subordinados, movimentações & \texttt{db.ts} & RF10--RF17 \\\midrule
+\texttt{lib/kpis.ts}, \texttt{lib/consultas/kpis.ts} & Filtros do painel, série mensal em SQL e agregação dos cartões e distribuições em funções puras & \texttt{calculos.ts}, \texttt{db.ts} & RF18--RF20 \\\midrule
+\texttt{app/} (páginas) e \texttt{components/} & Rotas \texttt{/}, \texttt{/colaboradores}, \texttt{/colaboradores/[id]}, \texttt{/kpis}; tabela, filtros, ficha, linha do tempo, gráficos & Next.js, Tailwind, Recharts & RF01--RF20 \\
+\bottomrule\end{xltabular}}
+
+\textbf{Principal decisão de arquitetura e justificativa:}\par
+Separar toda a lógica em \textbf{funções puras} (validação de URL, cálculos, agregação dos KPIs) e deixar o SQL só para buscar e agregar os dados brutos. A alternativa era calcular tudo dentro das consultas ou dos componentes React. A separação tornou possível: (a) testar regras como tempo de casa, turnover e faixas sem banco, com os exemplos dos critérios de aceitação; (b) testar o SQL contra um \textbf{oráculo independente}, que reimplementa em JavaScript os filtros e os KPIs sobre todos os registros e compara os resultados; e (c) reutilizar entre as telas o mesmo contrato de filtros e cálculos, como o link ``Voltar'' da ficha, que usa o mesmo \texttt{filtros.ts} da lista.
+
+\section{Ferramentas, modelos e contexto fornecido à IA}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\linewidth}{@{}p{0.23\linewidth}p{0.17\linewidth}Y p{0.22\linewidth}@{}}
+\toprule Ferramenta / modelo e versão & Categoria & Finalidade no projeto & Justificativa da escolha\\\midrule
+\endfirsthead\toprule Ferramenta / modelo e versão & Categoria & Finalidade no projeto & Justificativa da escolha\\\midrule\endhead
+Claude Code (app desktop), modelo Claude Opus 5.5 (\texttt{claude-opus-5-5}) & Assistente de programação agêntico (LLM) & Leitura dos documentos, requisitos, arquitetura, código, testes, execução de comandos, verificação no navegador, README e rascunho do relatório & Trabalha sobre os arquivos do projeto e executa testes, o que permite \emph{grounding} real e verificação dos resultados \\\midrule
+Skill \texttt{dataviz} do Claude Code & Guia de instruções para a IA & Escolha da forma, da paleta (validada para daltonismo) e das marcas dos gráficos (RF20) & Regras explícitas em vez de ``deixar bonito'' \\\midrule
+Navegador embutido do app e Chrome for Testing 153 (headless) & Ferramenta convencional & Verificação das telas como usuário; capturas de tela das evidências & Testar o comportamento real, não só o código \\\midrule
+Vitest 5.1.2, pytest 9.2.0, \texttt{tsc}, ESLint & Testes e análise estática & 143 + 19 testes automatizados; verificação de tipos e estilo & Padrões das respectivas linguagens \\\midrule
+Docker 29.10 / Compose 5.8, \texttt{curl}, \texttt{psql} & Ferramenta convencional & Ambiente reprodutível, medições HTTP, inspeção do banco & Exigência de reprodutibilidade \\
+\bottomrule\end{xltabular}}
+\textbf{Gestão do contexto do projeto:}\par
+O contexto principal foi o próprio repositório. Em cada interação, a IA recebia o \texttt{PROJETO.md} aprovado (requisitos, arquitetura e decisões dos passos anteriores) e os arquivos já validados de que o passo dependia: o esquema SQL para o seed; \texttt{formatacao.ts} e \texttt{calculos.ts} para as telas; \texttt{filtros.ts} para a ficha e os KPIs. Para o Next.js 16.5, mais novo que o conhecimento do modelo, a IA consultou a documentação instalada em \texttt{node\_modules/next/dist/docs} antes de escrever código. Para não perder decisões, cada desvio do plano foi registrado no \texttt{PROJETO.md} (por exemplo, ``Ajustes feitos na implementação (passo 3)'') e em \texttt{registros/prompts.md}. Interfaces incompatíveis foram evitadas implementando um passo por vez, com tipos TypeScript compartilhados e testes executados antes de liberar o passo seguinte. Nenhuma credencial real entrou nos prompts: o \texttt{.env.example} usa só valores fictícios, e o \texttt{.env} fica fora do controle de versão.
+
+\section{Implementação incremental e integração}
+\textbf{Sequência de implementação:}\par
+A ordem seguiu as dependências: (1) banco e esquema, porque tudo depende dele; (2) seed, porque as telas precisam de dados realistas para serem testadas; (3) esqueleto da aplicação e funções puras compartilhadas; (4) lista, a tela de entrada, que define o contrato de filtros na URL; (5) ficha, que reutiliza esse contrato no ``Voltar''; (6) KPIs, que reutilizam os cálculos e as opções de filtro; (7) integração, desempenho e documentação.
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\linewidth}{@{}p{0.20\linewidth}p{0.13\linewidth}Y p{0.24\linewidth}@{}}
+\toprule Componente / entrega & Requisitos & Implementação e intervenção humana & Validação antes da integração\\\midrule
+\endfirsthead\toprule Componente / entrega & Requisitos & Implementação e intervenção humana & Validação antes da integração\\\midrule\endhead
+1. \texttt{db/} + Compose & RF02, RNF04 & Gerado pela IA. A IA criou o \emph{wrapper} \texttt{f\_unaccent} quando o índice com \texttt{unaccent} falhou. A equipe executou os comandos \texttt{sudo} para liberar o Docker na máquina & CHECKs violados de propósito são rejeitados; o usuário de leitura não consegue INSERT \\\midrule
+2. \texttt{seed/} & RF-S01--S04 & Gerado pela IA. A inspeção dos dados mostrou telefones em formatos mistos e departamentos pequenos inflados, e os dois foram corrigidos & 19 testes (12 regras de consistência); 3 violações injetadas fizeram 6 regras acusarem \\\midrule
+3. \texttt{app/} base & RF12, RF13, RF19 & Gerado pela IA a partir da documentação do Next 16.5. \texttt{cacheComponents} foi desligado por causa do RF16 & 57 testes; build do zero; o app conecta como \texttt{headcount\_leitura} \\\midrule
+4. Lista & RF01--RF10 & Gerado pela IA. Foram corrigidas a ordenação (\emph{collation} do banco), a URL poluída (redirecionamento para a forma canônica) e a quebra de colunas & Oráculo com 7 combinações de filtros; teste dos testes; navegador \\\midrule
+5. Ficha & RF11--RF17 & Gerado pela IA. Foram corrigidos o e-mail que invadia a coluna vizinha e o \texttt{voltar} contra redirecionamento aberto & CPF ausente do HTML de 40 fichas; 404 em 4 ids inválidos; navegação lista $\rightarrow$ ficha $\rightarrow$ gestor $\rightarrow$ voltar \\\midrule
+6. KPIs & RF18--RF20 & Gerado pela IA. O pico artificial de admissões levou à correção do seed; foram corrigidos rótulos cortados e marcações de eixo & Oráculo em 5 recortes; RF18 comparado com a lista; teste dos testes (\texttt{>} trocado por \texttt{>=}) \\\midrule
+7. Integração & RNF01, RNF03 & README e evidências. Foram corrigidos o id de exemplo no README e o layout dos cartões & Instalação do zero sem cache; 5.000 colaboradores com todas as respostas abaixo de 0,32\,s \\
+\bottomrule\end{xltabular}}
+\textbf{Integração e alterações na arquitetura:}\par
+Três mudanças afetaram a integração. (1) \textbf{Next.js 16.5:} com \emph{Cache Components} (ligado por padrão), um \texttt{notFound()} chamado durante a requisição responde HTTP 200, o que viola o RF16. A opção foi desligada e a decisão registrada. (2) \textbf{Dependências:} o template fixava \texttt{@types/node@\^{}20}, incompatível com o Vitest 5. Em vez de forçar a instalação com \texttt{--legacy-peer-deps}, a versão foi alinhada ao runtime (24). (3) \textbf{Dados:} no passo 6, a correção na distribuição das admissões do seed mudou os números da base (de 769 para 734 ativos). Todos os testes, que comparam com o oráculo em vez de usar números fixos, foram reexecutados sem mudanças. Os valores citados nos registros antigos foram marcados como anteriores à correção. A cadeia de dependências do Compose (\texttt{db} saudável $\rightarrow$ \texttt{seed} concluído $\rightarrow$ \texttt{app}) garante que a aplicação nunca suba com o banco vazio.
+
+\section{Engenharia de Prompt: interações e refinamentos}
+O processo usou um assistente agêntico, que lê e altera os arquivos e executa testes. Por isso os prompts depois da arquitetura são curtos (``Seguir''): o contexto não está no prompt, e sim no \texttt{PROJETO.md} aprovado e no código já validado (\emph{grounding} em arquivos e encadeamento de prompts). O controle da equipe esteve nos pontos de aprovação: cada ``Seguir'' só era dado depois de revisar o resultado e a tabela esperado $\times$ observado do passo. Os três registros a seguir são de etapas diferentes. Todas as interações estão em \texttt{registros/prompts.md}.
+
+\begin{registro}{1}
+\textbf{Etapa, tarefa, ferramenta/modelo e entradas fornecidas:}\par
+Etapas 1--2 (escopo e requisitos), Claude Code com Claude Opus 5.5. Entradas: a descrição do T3 e o modelo do relatório (lidos na Interação 0), mais a ideia, o recorte e a pilha definidos pela equipe no próprio prompt.\par
+\textbf{Estratégia de Engenharia de Prompt e justificativa:}\par
+Especificação de contexto e de restrições: o escopo fica limitado à visualização, a pilha é fixada e as funções de escrita aparecem só como requisitos ``não implementados''. A saída é estruturada por tela. A ideia era que a IA detalhasse os requisitos sem rediscutir decisões que já eram da equipe.\par
+\textbf{Prompt inicial utilizado:}
+\begin{promptbloco}
+Pensei em um sistema de headcount, iremos implementar somente a parte de visualização dos dados. Portanto faça um levantamente de requisitos para três telas, uma lista de colaboradores no qual podemos filtrar por campos dos colaboradores, uma tela específica do colaborador de ficha de dados, onde será possível encontrar todos os dados dele lá e uma última página de KPIs dos dados. Faça levantamente também das partes de tornar o sistema funcional (adicionar colaborador, editar campos, etc), porém eles não serão implementados, ficaram como "decisão de njão implementar para focar em algo" como foi pedido. Sistema em next typescript, banco de dados postgre e um script python para mockar o banco de dados gerando pessoas. Tudo dentro de uma imagem docker para ser facilmente reproduzido.
+\end{promptbloco}
+\textbf{Resposta obtida e avaliação:}\par
+A IA começou a escrever um \texttt{PROJETO.md} que, além dos requisitos das três telas e dos RF-NI, trazia o modelo de dados, os requisitos do script de mock, os RNFs e a organização do Docker. A equipe comparou a resposta com o processo da descrição do T3 (seção 4), que separa requisitos de arquitetura e pede desenvolvimento incremental.\par
+\textbf{Problemas identificados, correção ou decisão de aceitação:}\par
+A IA adiantou etapas: arquitetura e modelo de dados apareceram antes de os requisitos serem aprovados. Esse problema foi detectado pela equipe, que enviou a correção enquanto a IA ainda trabalhava.\par
+\textbf{Prompt revisado, se houve:}
+\begin{promptbloco}
+Faça de forma incremental, não tudo de uma vez, como pedido no trabalho.
+\end{promptbloco}
+\textbf{Novo resultado e evidências:}\par
+O \texttt{PROJETO.md} foi reduzido a problema, escopo, RF01--RF20 com critérios de aceitação, RF-NI01--RF-NI12 e uma lista de decisões pendentes. A arquitetura passou para a interação seguinte, já com os requisitos aprovados como entrada. A equipe aprovou com ``Aprovados, seguir'' (Interação 2). A partir daí, todo o trabalho foi feito um passo por vez, como registrado no log.
+\end{registro}
+
+\begin{registro}{2}
+\textbf{Etapa, tarefa, ferramenta/modelo e entradas fornecidas:}\par
+Etapa 4, passo 3 (esqueleto Next.js e funções puras), Claude Code com Claude Opus 5.5. Entradas: \texttt{PROJETO.md} (seções 5--8), critérios de RF12, RF13, RF19 e RF20 e a documentação oficial do Next.js instalada no projeto.\par
+\textbf{Estratégia de Engenharia de Prompt e justificativa:}\par
+Encadeamento (a aprovação do passo anterior dispara o próximo) e \emph{grounding} na documentação da versão real do framework, e não no conhecimento prévio do modelo. O template do Next.js 16.5 traz um \texttt{AGENTS.md} avisando que a versão tem mudanças incompatíveis com o que os modelos conhecem. Os testes foram escritos a partir dos exemplos dos critérios de aceitação.\par
+\textbf{Prompt inicial utilizado:}
+\begin{promptbloco}
+Seguir
+\end{promptbloco}
+\textbf{Resposta obtida e avaliação:}\par
+A IA criou o projeto com \texttt{create-next-app@16.5.3}, a camada de banco, as funções de formatação e cálculo, o layout e o Dockerfile. Antes de escrever as páginas, ao ler a documentação instalada, ela identificou que, com \emph{Cache Components} ligado, um \texttt{notFound()} chamado durante a requisição responde HTTP 200. Isso viola o critério do RF16, que exige 404. A avaliação comparou o comportamento com o critério de aceitação e conferiu as funções com os exemplos do RF13 (2020-01-15 $\rightarrow$ 2026-12-17 = ``6 anos e 11 meses'').\par
+\textbf{Problemas identificados, correção ou decisão de aceitação:}\par
+(1) O conflito com o RF16 levou a desligar \texttt{cacheComponents}, decisão registrada no \texttt{PROJETO.md}. (2) O conflito \texttt{ERESOLVE} entre \texttt{@types/node@\^{}20} e o Vitest 5 foi resolvido alinhando a versão ao runtime, sem forçar a instalação. (3) Um aviso de ESM do Vite foi resolvido renomeando o arquivo de configuração. Esses problemas foram detectados pela IA durante a execução, e a equipe revisou e aceitou as decisões. Não houve prompt revisado: a correção aconteceu na mesma interação.\par
+\textbf{Novo resultado e evidências:}\par
+57 testes passaram; o build do zero funcionou; \texttt{GET /} respondeu 200 com a contagem do banco; e \texttt{pg\_stat\_activity} mostrou a conexão como \texttt{headcount\_leitura}. A decisão sobre o RF16 foi confirmada no passo 5: \texttt{/colaboradores/999999}, \texttt{/abc}, \texttt{/0} e \texttt{/99999999999} respondem 404 (T13).
+\end{registro}
+
+\begin{registro}{3}
+\textbf{Etapa, tarefa, ferramenta/modelo e entradas fornecidas:}\par
+Etapa 4/5, passo 6 (painel de KPIs), Claude Code com Claude Opus 5.5 e a skill \texttt{dataviz}. Entradas: RF18--RF20 com a fórmula do turnover, regras de cálculo do \texttt{PROJETO.md}, \texttt{calculos.ts} e \texttt{opcoesDeFiltro} dos passos anteriores.\par
+\textbf{Estratégia de Engenharia de Prompt e justificativa:}\par
+Decomposição (SQL só para a série mensal e a população ativa; agregação em funções puras), verificação contra um oráculo independente e avaliação visual como usuário. As regras de visualização vieram de um guia explícito, e não do gosto do modelo.\par
+\textbf{Prompt inicial utilizado:}
+\begin{promptbloco}
+Seguir
+\end{promptbloco}
+\textbf{Resposta obtida e avaliação:}\par
+Painel com 6 cartões e 8 gráficos. Os testes compararam o SQL com o oráculo em 5 recortes e o headcount do painel com o total da lista (RF18). No teste dos testes, trocar \texttt{data\_desligamento > fim} por \texttt{>=} fez 2 testes falharem. Na avaliação visual, o gráfico de admissões mostrou um problema que nenhum teste pegaria: as admissões cresciam até dezembro de 2026, um mês com só 17 dias até a data de referência, que ainda assim tinha a maior contagem.\par
+\textbf{Problemas identificados, correção ou decisão de aceitação:}\par
+O cálculo do painel estava correto; o problema era o \textbf{dado fictício}. O seed sorteava a admissão como $\mathrm{ref} - D\cdot u^{1{,}6}$, cuja densidade cresce sem limite perto da data de referência. A amostragem foi trocada por uma taxa de contratação com crescimento exponencial (4$\times$ entre a fundação e hoje). Também foram corrigidos rótulos cortados no eixo e marcações ``quebradas'' (85/170/255), com a função testada \texttt{marcasLimpas}. Não houve prompt revisado. A equipe aprovou o passo, inclusive a mudança nos números da base.\par
+\textbf{Novo resultado e evidências:}\par
+Em 2026, as admissões ficaram entre 4 e 17 por mês, sem pico no último mês. Seed reexecutado (19 testes) e app retestado com os novos dados (143 testes). As capturas \texttt{07-kpis.png} e \texttt{08-kpis-tecnologia.png} em \texttt{registros/evidencias/} mostram o resultado.
+\end{registro}
+
+\vspace{0.5cm}
+\section{Testes, depuração e verificação dos requisitos}
+Os testes automatizados (Vitest: 143; pytest: 19) foram executados no fim do passo 7, e todos passaram; as saídas completas estão em \texttt{registros/evidencias/testes-app.txt} e \texttt{testes-seed.txt}. Os testes de integração rodam contra o banco real. Para não repetir o SQL dentro do teste, eles comparam com um oráculo em JavaScript. O ``teste dos testes'' (introduzir de propósito um erro no código e confirmar que algum teste falha) foi aplicado nos passos 2, 4 e 6. Os valores observados abaixo são da base atual (1.000 colaboradores, seed 42, referência 17/12/2026), reconferidos depois da correção do seed.
+{\small\renewcommand{\arraystretch}{1.28}
+\begin{xltabular}{\linewidth}{@{}p{0.06\linewidth}p{0.09\linewidth}Y Y p{0.13\linewidth}@{}}
+\toprule Teste & RF & Estado inicial e ação & Esperado / observado & Resultado\\\midrule
+\endfirsthead\toprule Teste & RF & Estado inicial e ação & Esperado / observado & Resultado\\\midrule\endhead
+T01 & RF01, RF04 & Abrir \texttt{/colaboradores} sem filtros & E: 25 linhas, total sem desligados. O: ``734 colaboradores encontrados'' (1000 $-$ 266); o teste de integração confirma que não há nenhum Desligado & Passou \\\midrule
+T02 & RF04 & Teste dos testes: remover a exclusão dos desligados & E: testes falham. O: 4 falhas; código restaurado & Passou \\\midrule
+T03 & RF02 & Buscar ``joao'' & E: nomes com ``João''. O: João Andrade, João Gabriel, João Guilherme\ldots & Passou \\\midrule
+T04 & RF03 & Tecnologia + PJ; e 7 combinações de filtros contra o oráculo & E: E entre filtros, OU dentro de um filtro. O: 27 resultados; ids do SQL iguais aos do oráculo nas 7 combinações & Passou \\\midrule
+T05 & RF05 & Ordenar por nome com a \emph{collation} padrão do banco & E: ordem alfabética. O (antes): \texttt{Bruno < Zeca < alice < Álvaro}. Corrigido com \texttt{f\_unaccent(lower(...))}; teste compara com a normalização em JS & Falhou $\rightarrow$ corrigido $\rightarrow$ passou \\\midrule
+T06 & RF05 & Clicar em ``Admissão'' & E: datas crescentes; o próximo clique inverte. O: 17/12/2014, 30/12/2014, 13/01/2015\ldots; o link seguinte tem \texttt{dir=desc} & Passou \\\midrule
+T07 & RF06 & Fronteira: \texttt{?pagina=999} & E: última página válida. O: \texttt{307 → ?pagina=30} (734/25 = 29,4) & Passou \\\midrule
+T08 & RF07 & Aplicar o formulário sem preencher nada & E: URL limpa. O (antes): \texttt{q=\&admissao\_de=\&...}. Corrigido com redirecionamento para a URL canônica; depois: \texttt{307 → /colaboradores} & Falhou $\rightarrow$ corrigido $\rightarrow$ passou \\\midrule
+T09 & RF09 & Buscar ``zzzz'' & E: mensagem e atalho. O: ``Nenhum colaborador atende aos filtros selecionados.'' & Passou \\\midrule
+T10 & RNF05 & Buscar \texttt{'; DROP TABLE colaboradores; --} & E: 0 resultados, tabela intacta. O: 0 resultados; 1000 registros & Passou \\\midrule
+T11 & RF12 & Procurar o CPF completo (com e sem pontuação) no HTML de 40 fichas & E: nenhuma ocorrência. O: 0 ocorrências & Passou \\\midrule
+T12 & RF13, RF15 & Ficha 231 (desligado) & E: tempo de casa até o desligamento; Desligamento no topo. O: 26/06/2017 $\rightarrow$ 03/02/2024 = ``6 anos e 7 meses''; 7 movimentações, Admissão por último & Passou \\\midrule
+T13 & RF16 & Fronteira: ids \texttt{999999}, \texttt{abc}, \texttt{0}, \texttt{99999999999} & E: HTTP 404. O: 404 nos quatro, sem erro de servidor & Passou \\\midrule
+T14 & RF17 & \texttt{voltar=//evil.example}; e ficha $\rightarrow$ gestor $\rightarrow$ voltar & E: link para \texttt{/colaboradores}; filtros preservados. O: \texttt{href="/colaboradores"}; lista com \texttt{status=Desligado} e \texttt{ordem=admissao} restaurada & Passou \\\midrule
+T15 & RF18 & Painel com os departamentos 1, 3 e 7 $\times$ lista com o mesmo filtro & E: headcount igual ao total da lista. O: iguais nos três & Passou \\\midrule
+T16 & RF19, RF20 & SQL $\times$ oráculo em 5 recortes (padrão, departamento, departamento + unidade, 2018--2019, 1 mês) & E: série, headcount, turnover e salário iguais; distribuições somam o headcount. O: iguais em todos & Passou \\\midrule
+T17 & RF19 & Teste dos testes: \texttt{>} trocado por \texttt{>=} no headcount & E: testes falham. O: 2 falhas; código restaurado & Passou \\\midrule
+T18 & RF20 & Fronteira: período 2010 (antes da fundação) & E: zeros, ``---'' nos indicadores indefinidos, mensagem nos gráficos. O: conforme, sem erro & Passou \\\midrule
+T19 & RF-S02 & Seed: 12 regras de consistência; 3 violações injetadas & E: 0 violações; as injetadas são detectadas. O: 19 testes passam; 6 regras acusaram as injeções & Passou \\\midrule
+T20 & RNF03 & 9 URLs com 5.000 colaboradores (mediana de 7 medições) & E: $<$ 1\,s. O: de 0,008\,s a 0,31\,s (pior caso: painel com 120 meses) & Passou \\\midrule
+T21 & RNF01 & Cópia limpa: \texttt{cp .env.example .env}; \texttt{build --no-cache}; \texttt{up} & E: sobe sem passos manuais. O: build em 52\,s, subida em 9\,s; páginas 200, ficha inexistente 404 & Passou \\
+\bottomrule\end{xltabular}}
+
+\section{Execução, produto final e avaliação}
+\textbf{Ambiente e dependências:}\par
+Docker com Compose v2 (testado com Docker 29.10.1 e Compose 5.8.1, no Linux) e as portas 3000 e 5432 livres (configuráveis no \texttt{.env}). Não é preciso instalar Node, Python ou PostgreSQL para usar a aplicação. Para rodar os testes da aplicação fora do Docker: Node.js 24 ou mais novo (testado com 26.13) e o banco no ar.\par
+\textbf{Instalação e inicialização:}\par
+Na raiz do projeto: \texttt{cp .env.example .env} e depois \texttt{docker compose up --build}; abrir \url{http://localhost:3000}. O \texttt{.env.example} só tem valores fictícios (por exemplo, a senha \texttt{troque-esta-senha-admin}, 1.000 colaboradores, seed 42 e data de referência 2026-12-17). Testes: \texttt{docker compose run --rm seed pytest -v} e, em \texttt{app/}, \texttt{npm ci \&\& npm test}. O README detalha cada variável e como regerar os dados.\par
+\textbf{Roteiro de demonstração:}\par
+(1) \texttt{/colaboradores}: os desligados ficam ocultos (RF04); buscar ``joao'' (RF02); marcar Tecnologia e PJ (RF03, RF07, RF08); ordenar por Admissão e inverter (RF05); mudar de página (RF06); buscar um texto inexistente (RF09). (2) Clicar numa linha (RF10); conferir as seções, o CPF mascarado, a idade e o tempo de casa (RF11--RF13); ir ao gestor e voltar com os filtros preservados (RF14, RF17); abrir \texttt{/colaboradores/231}, com o histórico completo (RF15), e \texttt{/colaboradores/999999}, que dá 404 (RF16). (3) \texttt{/kpis}: cartões e gráficos com tooltip e tabela (RF19, RF20); filtrar Tecnologia, de jan/2024 a dez/2026, e comparar com a lista (RF18); escolher o período de 2010 (estado vazio).\par
+\textbf{Avaliação do resultado entregue:}\par
+\textbf{Atendidos:} RF01--RF20, cada um com pelo menos um teste automatizado ou uma verificação manual registrada (T01--T18), e os RNFs verificados (T10, T19--T21). \textbf{Atendido com simplificação documentada:} nos recortes por departamento e unidade, o RF18 usa a lotação atual da pessoa (ou a última, para desligados), e o salário médio usa o salário atual; o histórico de lotação e de salário por data não é reconstruído. \textbf{Não verificado:} uso em celular (a interface foi conferida só em telas de desktop). \textbf{Não implementados por decisão:} RF-NI01--RF-NI12. O funcionamento foi confirmado pela execução (testes, HTTP e navegador), e não só pela geração do código.
+
+\figurarelatorio{imagens/lista.png}{Tela 1 --- lista filtrada por Tecnologia e PJ, ordenada por admissão (decrescente); parte superior.}
+\figurarelatorio{imagens/ficha.png}{Tela 2 --- ficha de um colaborador desligado, com CPF mascarado e histórico de movimentações.}
+\figurarelatorio{imagens/kpis.png}{Tela 3 --- painel de KPIs, parte superior (últimos 12 meses, toda a empresa). Página completa em \texttt{registros/evidencias/07-kpis.png}.}
+
+\section{Dificuldades, decisões, refinamentos e limitações}
+\textbf{Principais dificuldades e decisões:}\par
+(1) \textbf{Ambiente:} o daemon Docker estava inativo e o usuário não tinha permissão no socket. A equipe ativou o serviço, entrou no grupo \texttt{docker} e, como o grupo novo só vale depois de um novo login, aplicou uma ACL temporária no socket. A IA não executou comandos com \texttt{sudo}. (2) \textbf{Framework mais novo que o modelo:} a solução foi fazer a IA ler a documentação instalada antes de programar, o que revelou o conflito com o RF16. (3) \textbf{Restrições do PostgreSQL:} \texttt{unaccent} não pode ser usado em índice (não é \texttt{IMMUTABLE}) e a \emph{collation} padrão ordena por byte; os dois casos foram resolvidos com \texttt{f\_unaccent}. (4) \textbf{Falsos alarmes da verificação:} cliques do navegador automatizado caíam na linha errada por causa da conversão de coordenadas da captura reduzida, e o texto ``Colaborador não encontrado'' aparecia no HTML de fichas válidas (payload RSC do Next). Os dois foram investigados e registrados como problemas da ferramenta de verificação, não do sistema.\par
+\textbf{Refinamentos efetivamente realizados:}\par
+\emph{Escopo e prompts:} o \texttt{PROJETO.md} foi reduzido aos requisitos após o prompt de incrementalidade (Registro 1). \emph{Dados:} telefones normalizados; transferências ponderadas pelo tamanho do departamento (Jurídico caiu de 59 para 49); distribuição das admissões corrigida (Registro 3); duas incoerências corrigidas antes da primeira execução (estagiário efetivado depois do término do estágio; gestor admitido depois da saída do subordinado). \emph{Interface:} URL canônica, colunas sem quebra, e-mail sem sobreposição, rótulos e marcações de eixo legíveis, cartões de KPI em 3 colunas até 1536\,px. \emph{Segurança:} parâmetro \texttt{voltar} validado contra redirecionamento aberto. Cada refinamento teve o efeito confirmado por um teste ou por uma nova captura.\par
+\textbf{Limitações da versão final:}\par
+Sem autenticação nem perfis (RF-NI06): qualquer pessoa com acesso à porta vê salários e dados pessoais, então o sistema não deve ser usado com dados reais. Os KPIs históricos usam a lotação e o salário atuais. Os dados fictícios simplificam a realidade: numa promoção, o salário sobe ao mínimo da faixa do novo cargo, o que às vezes gera reajustes acima de 60\% (observado: +59,6\% e +65,4\%). Os testes de integração assumem a base padrão (1.000 colaboradores, seed 42). Com períodos longos, as colunas do gráfico de admissões ficam finas (o tooltip e a tabela trazem os valores). O campo de mês segue o idioma do navegador. Não houve teste em celular nem com leitor de tela.
+
+\section{Discussão ética e responsabilidade técnica}
+\textbf{Responsabilidade pelo código gerado.} Praticamente todo o código, os testes e a documentação foram escritos pela IA, e o relatório deixa isso claro. A equipe definiu o problema, o escopo e a pilha; corrigiu o rumo quando a IA adiantou etapas; executou os comandos privilegiados; e aprovou cada passo depois de revisar o resultado. Há um risco concreto em testes escritos pela mesma IA que escreveu o código: eles podem herdar os mesmos pontos cegos. Para reduzir esse risco, usamos três camadas independentes: oráculos que recalculam os resultados por outro caminho, ``teste dos testes'' com erros introduzidos de propósito e verificação manual como usuário. A terceira camada pegou o que as duas primeiras não pegariam: o pico artificial de admissões estava ``correto'' para o SQL e para o oráculo, porque o defeito estava nos dados. Ainda assim, a revisão humana linha a linha foi limitada, e a maior parte dos problemas técnicos foi detectada pela própria IA durante as verificações. Essa é uma dependência que reconhecemos.\par
+\textbf{Privacidade e segurança.} Um sistema de RH lida com dados sensíveis: CPF, salário, data de nascimento, gênero, deficiência e motivo de desligamento. Medidas adotadas: (1) apenas dados \textbf{fictícios}, gerados com seed fixa, com e-mails no domínio reservado \texttt{empresa.example} e o aviso ``Dados fictícios'' em todas as telas; (2) CPF mascarado, conferido no HTML de 40 fichas (T11); (3) aplicação conectada com um usuário de banco só com \texttt{SELECT} e nenhuma rota de escrita; (4) SQL sempre parametrizado (T10) e ordenação por lista fechada; (5) o parâmetro \texttt{voltar} é validado, para que o link da ficha não sirva de redirecionamento para outro site (T14); (6) nenhuma senha ou token real em prompts, repositório ou relatório: o \texttt{.env.example} usa valores fictícios e o \texttt{.env} fica fora do controle de versão. O risco principal \textbf{continua pendente}: sem autenticação e perfis, o salário e o gênero ficam visíveis para quem acessar a porta. Por isso o README e o \texttt{PROJETO.md} dizem que a versão não deve ser usada com dados reais.\par
+\textbf{Vieses e uso dos indicadores.} Os gráficos por gênero e faixa etária mostram só agregados. Num uso real, cruzar salário com gênero ou idade pode apoiar análises de equidade, mas também decisões discriminatórias; o acesso a esses recortes deveria ser restrito por perfil. Os dados fictícios não servem de base para nenhuma conclusão sobre populações reais. O próprio projeto mostrou como dados sintéticos podem induzir uma leitura errada: um artefato do gerador parecia uma tendência de contratação. O campo gênero inclui ``Não-binário'' e ``Prefiro não informar''.\par
+\textbf{Licenças de terceiros.} Next.js, React, Tailwind CSS, Recharts, \texttt{pg}, Vitest, Faker e pytest usam licença MIT; psycopg 3 usa LGPL-3.0 (usado sem modificação, como biblioteca); o PostgreSQL usa a PostgreSQL License. Não copiamos trechos de código de terceiros além do template do \texttt{create-next-app}. As versões estão fixadas em \texttt{package.json}, \texttt{package-lock.json} e \texttt{requirements.txt}.\par
+\textbf{Transparência.} Todas as interações estão em \texttt{registros/prompts.md}, com os prompts copiados literalmente (inclusive os erros de digitação), o que a IA produziu, o que foi verificado e o que a equipe decidiu. Os falsos alarmes e os números que mudaram com a correção do seed também foram registrados, em vez de apagados.
+
+\vspace{0.5cm}
+\section{Conclusões e aprendizados}
+O produto entregue é uma aplicação de visualização de headcount com três telas, executável com um comando, com 20 requisitos funcionais verificados por 162 testes automatizados e verificações manuais registradas, desempenho medido com 5.000 colaboradores e instalação conferida do zero. Sobre Engenharia de Prompt, o que mais funcionou foi \textbf{investir no contexto, e não no prompt}: com um \texttt{PROJETO.md} aprovado e atualizado a cada passo, os prompts de implementação puderam ser só ``Seguir'' sem a IA perder decisões nem gerar interfaces incompatíveis. O que não funcionou de primeira foi deixar a IA decidir o tamanho do passo: ela tendeu a adiantar etapas, e foi preciso pedir explicitamente o trabalho incremental. Também aprendemos que o \emph{grounding} precisa incluir a documentação da versão real das bibliotecas, porque o conhecimento do modelo pode estar desatualizado (o caso do RF16), e que ``testes passando'' não basta: a verificação visual pegou um erro nos dados que nenhum teste pegaria. As etapas que mais exigiram intervenção humana foram a definição do escopo, a configuração do ambiente e as aprovações. Ao mesmo tempo, percebemos que nossa revisão foi mais de resultados do que de código, e numa continuação faríamos revisões de código mais detalhadas em pontos críticos, como as consultas e o tratamento da URL. Como próximos passos: autenticação e perfis (RF-NI06) antes de qualquer função de escrita, KPIs históricos com a lotação de cada data, testes de interface automatizados e verificação de acessibilidade e responsividade.
+
+\section{Checklist de entrega}
+\begin{itemize}[label=$\boxtimes$]
+    \item Produto funcional, com código-fonte completo e link ou arquivo acessível.
+    \item Instruções de instalação, execução e demonstração verificadas.
+    \item Equipe e contribuições identificadas.
+    \item Problema, escopo, requisitos e critérios de aceitação documentados.
+    \item Planejamento, arquitetura, implementação e integração descritos.
+    \item Ferramentas, modelos, estratégias e prompts relevantes registrados.
+    \item Testes executados, resultados observados, depuração e reexecuções relatados quando aplicáveis.
+    \item Avaliação crítica, limitações, discussão ética e conclusões preenchidas.
+    \item Figuras, registros complementares e links finais conferidos.
+\end{itemize}
+\end{document}

@@ -1,0 +1,52 @@
+# Banco + carga de dados fictícios + aplicação web. Uso: cp .env.example .env && docker compose up --build
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_LEITURA_USER: ${DB_LEITURA_USER}
+      DB_LEITURA_PASSWORD: ${DB_LEITURA_PASSWORD}
+    ports:
+      - "${DB_PORTA_HOST:-5432}:5432"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - dados_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  seed:
+    build: ./seed
+    environment:
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      QTD_COLABORADORES: ${QTD_COLABORADORES}
+      SEED: ${SEED}
+      DATA_REFERENCIA: ${DATA_REFERENCIA}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build: ./app
+    environment:
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${DB_LEITURA_USER}          # somente leitura (RNF02)
+      PGPASSWORD: ${DB_LEITURA_PASSWORD}
+      DATA_REFERENCIA: ${DATA_REFERENCIA}
+    ports:
+      - "${APP_PORTA_HOST:-3000}:3000"
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+
+volumes:
+  dados_db:

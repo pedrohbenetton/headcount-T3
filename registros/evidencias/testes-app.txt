@@ -1,0 +1,154 @@
+tsc: sem erros
+eslint: sem erros
+
+ RUN  v5.1.2 /home/gvsm/Documents/GenIA - Programacao/app
+
+ ✓ tests/filtros.test.ts > lerFiltros: valores padrão e validação > URL vazia → padrão (ordenado por nome, 25 por página, página 1) 10ms
+ ✓ tests/filtros.test.ts > lerFiltros: valores padrão e validação > lê filtros múltiplos (chave repetida) e remove duplicados 2ms
+ ✓ tests/filtros.test.ts > lerFiltros: valores padrão e validação > ignora valores fora do domínio, ids inválidos e datas impossíveis 3ms
+ ✓ tests/filtros.test.ts > lerFiltros: valores padrão e validação > ordenação, direção, página e tamanho inválidos caem no padrão 2ms
+ ✓ tests/filtros.test.ts > lerFiltros: valores padrão e validação > página 0 vira 1; página grande é mantida (o ajuste ao total é feito na consulta) 1ms
+ ✓ tests/filtros.test.ts > lerFiltros: valores padrão e validação > busca: espaços nas pontas removidos; texto acima de 100 caracteres ignorado 1ms
+ ✓ tests/filtros.test.ts > paraQueryString / hrefLista (RF07) > padrão gera URL limpa 2ms
+ ✓ tests/filtros.test.ts > paraQueryString / hrefLista (RF07) > ida e volta: ler(serializar(f)) === f 2ms
+ ✓ tests/filtros.test.ts > paraQueryString / hrefLista (RF07) > forma canônica independe da ordem dos parâmetros na URL 3ms
+ ✓ tests/filtros.test.ts > paraQueryString / hrefLista (RF07) > caracteres especiais são codificados 3ms
+ ✓ tests/filtros.test.ts > hrefOrdenacao (RF05) > coluna nova começa ascendente e volta à página 1 1ms
+ ✓ tests/filtros.test.ts > hrefOrdenacao (RF05) > segundo clique na mesma coluna inverte a direção 1ms
+ ✓ tests/filtros.test.ts > filtros ativos / limpar (RF08) > ordenação e paginação não contam como filtro 1ms
+ ✓ tests/filtros.test.ts > filtros ativos / limpar (RF08) > qualquer filtro conta 1ms
+ ✓ tests/filtros.test.ts > filtros ativos / limpar (RF08) > limpar remove filtros e página, mas mantém ordenação e tamanho 1ms
+ ✓ tests/filtros.test.ts > hrefVoltar (RF17) > sem parâmetro → lista padrão 1ms
+ ✓ tests/filtros.test.ts > hrefVoltar (RF17) > reconstrói a lista com os mesmos filtros 1ms
+ ✓ tests/filtros.test.ts > hrefVoltar (RF17) > nunca gera link para fora de /colaboradores (sem redirecionamento aberto) 2ms
+ ✓ tests/filtros.test.ts > hrefVoltar (RF17) > descarta valores inválidos do voltar 1ms
+ ✓ tests/calculos.test.ts > tempoDeCasa (RF13) > exemplo do critério: admitido 2020-01-15, consultado 2026-12-17 → 6 anos e 11 meses 12ms
+ ✓ tests/calculos.test.ts > tempoDeCasa (RF13) > desligado: o cálculo para na data de desligamento 1ms
+ ✓ tests/calculos.test.ts > tempoDeCasa (RF13) > mês só se completa quando o dia final alcança o inicial 2ms
+ ✓ tests/calculos.test.ts > tempoDeCasa (RF13) > virada de ano 1ms
+ ✓ tests/calculos.test.ts > tempoDeCasa (RF13) > fim de mês curto: 31/01 → 28/02 ainda não completa 1 mês (convenção adotada) 1ms
+ ✓ tests/calculos.test.ts > tempoDeCasa (RF13) > mesma data → zero 2ms
+ ✓ tests/calculos.test.ts > tempoDeCasa (RF13) > data inválida lança erro 3ms
+ ✓ tests/calculos.test.ts > idade (RF13) > véspera e dia do aniversário 1ms
+ ✓ tests/calculos.test.ts > turnover e media (RF19) > ((adm + desl) / 2) / headcount médio × 100 3ms
+ ✓ tests/calculos.test.ts > turnover e media (RF19) > headcount médio zero → indefinido (null) 1ms
+ ✓ tests/calculos.test.ts > turnover e media (RF19) > média da série mensal 1ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > idade 18 → até 24 1ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > idade 24 → até 24 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > idade 25 → 25–34 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > idade 34 → 25–34 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > idade 35 → 35–44 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > idade 44 → 35–44 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > idade 45 → 45–54 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > idade 54 → 45–54 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > idade 55 → 55+ 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > idade 70 → 55+ 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > 0 meses → < 1 ano 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > 11 meses → < 1 ano 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > 12 meses → 1–3 anos 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > 35 meses → 1–3 anos 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > 36 meses → 3–5 anos 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > 59 meses → 3–5 anos 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > 60 meses → 5–10 anos 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > 119 meses → 5–10 anos 0ms
+ ✓ tests/calculos.test.ts > faixas (RF20 g/h) > 120 meses → 10+ anos 0ms
+ ✓ tests/kpis.test.ts > aritmética de meses > somarMeses atravessa anos nos dois sentidos 8ms
+ ✓ tests/kpis.test.ts > aritmética de meses > diferencaMeses 2ms
+ ✓ tests/kpis.test.ts > aritmética de meses > último dia do mês, inclusive fevereiro bissexto 2ms
+ ✓ tests/kpis.test.ts > aritmética de meses > rótulo curto em pt-BR 1ms
+ ✓ tests/kpis.test.ts > lerFiltrosKpi (RF18) > padrão: últimos 12 meses terminando no mês da referência 3ms
+ ✓ tests/kpis.test.ts > lerFiltrosKpi (RF18) > lê período, departamento e unidade 2ms
+ ✓ tests/kpis.test.ts > lerFiltrosKpi (RF18) > mês final no futuro é limitado ao mês da referência 9ms
+ ✓ tests/kpis.test.ts > lerFiltrosKpi (RF18) > período invertido volta ao padrão 1ms
+ ✓ tests/kpis.test.ts > lerFiltrosKpi (RF18) > só o 'até' informado: 12 meses terminando nele 1ms
+ ✓ tests/kpis.test.ts > lerFiltrosKpi (RF18) > período acima de 120 meses é encurtado mantendo o fim 3ms
+ ✓ tests/kpis.test.ts > lerFiltrosKpi (RF18) > valores inválidos são ignorados 1ms
+ ✓ tests/kpis.test.ts > lerFiltrosKpi (RF18) > URL canônica: padrão vazio; ida e volta preserva os filtros 3ms
+ ✓ tests/kpis.test.ts > mesesDoPeriodo > 12 meses; o fim do último mês é limitado à data de referência 4ms
+ ✓ tests/kpis.test.ts > contar > sem ordem: do maior para o menor 1ms
+ ✓ tests/kpis.test.ts > contar > com ordem: mantém a ordem e inclui zeros 1ms
+ ✓ tests/kpis.test.ts > calcularPainel (RF19/RF20) — exemplo calculado à mão > cartões 1ms
+ ✓ tests/kpis.test.ts > calcularPainel (RF19/RF20) — exemplo calculado à mão > distribuições somam o headcount 1ms
+ ✓ tests/kpis.test.ts > calcularPainel (RF19/RF20) — exemplo calculado à mão > faixas etária e de tempo de casa 1ms
+ ✓ tests/kpis.test.ts > calcularPainel (RF19/RF20) — exemplo calculado à mão > sem ativos e sem série: indicadores indefinidos, não erro 1ms
+ ✓ tests/escalas.test.ts > marcasLimpas (eixos com números redondos) > máximo 340 → [0,100,200,300,400] 9ms
+ ✓ tests/escalas.test.ts > marcasLimpas (eixos com números redondos) > máximo 260 → [0,100,200,300] 1ms
+ ✓ tests/escalas.test.ts > marcasLimpas (eixos com números redondos) > máximo 17 → [0,5,10,15,20] 1ms
+ ✓ tests/escalas.test.ts > marcasLimpas (eixos com números redondos) > máximo 4 → [0,1,2,3,4] 1ms
+ ✓ tests/escalas.test.ts > marcasLimpas (eixos com números redondos) > máximo 1 → [0,1] 1ms
+ ✓ tests/escalas.test.ts > marcasLimpas (eixos com números redondos) > máximo 610 → [0,200,400,600,800] 1ms
+ ✓ tests/escalas.test.ts > marcasLimpas (eixos com números redondos) > sempre começa em 0, cobre o máximo e usa passo inteiro constante 106ms
+ ✓ tests/escalas.test.ts > marcasLimpas (eixos com números redondos) > máximo zero ou inválido → eixo mínimo 1ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > '1' → 1 7ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > '42' → 42 1ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > '999999999' → 999999999 1ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > 'abc' → null 1ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > '0' → null 1ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > '-1' → null 1ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > '1.5' → null 1ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > '1e3' → null 1ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > '' → null 1ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > ' 1' → null 1ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > '9999999999' → null 0ms
+ ✓ tests/integracao/ficha.test.ts > idDaUrl (RF16) > '1;drop' → null 0ms
+ ✓ tests/integracao/ficha.test.ts > Tela 2 — ficha (integração) > RF16: id inexistente → null 24ms
+ ✓ tests/integracao/ficha.test.ts > Tela 2 — ficha (integração) > RF11: traz todos os campos do colaborador 43ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RF01: padrão traz no máximo 25 linhas e o total 40ms
+ ✓ tests/integracao/kpis.test.ts > Tela 3 — KPIs (integração) > RF19/RF20 conferem com o oráculo: padrão (12 meses, toda a empresa) 100ms
+ ✓ tests/integracao/ficha.test.ts > Tela 2 — ficha (integração) > RF14: topo da hierarquia (CEO) não tem gestor e tem subordinados 26ms
+ ✓ tests/integracao/ficha.test.ts > Tela 2 — ficha (integração) > RF14: gestor e subordinados conferem com a tabela (amostra de coordenadores) 88ms
+ ✓ tests/integracao/kpis.test.ts > Tela 3 — KPIs (integração) > RF19/RF20 conferem com o oráculo: departamento 1 17ms
+ ✓ tests/integracao/kpis.test.ts > Tela 3 — KPIs (integração) > RF19/RF20 conferem com o oráculo: unidade 2 + departamento 8 6ms
+ ✓ tests/integracao/kpis.test.ts > Tela 3 — KPIs (integração) > RF19/RF20 conferem com o oráculo: período passado (2018-01 a 2019-06) 31ms
+ ✓ tests/integracao/kpis.test.ts > Tela 3 — KPIs (integração) > RF19/RF20 conferem com o oráculo: período de 1 mês 9ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RF04: sem filtro de status, nenhum desligado; com 'Desligado', só desligados 179ms
+ ✓ tests/integracao/kpis.test.ts > Tela 3 — KPIs (integração) > RF18: headcount ativo bate com a lista (mesmo departamento, período terminando na referência) 59ms
+ ✓ tests/integracao/kpis.test.ts > Tela 3 — KPIs (integração) > RF20: período antes da fundação → zeros, turnover indefinido, sem erro 15ms
+ ✓ tests/integracao/kpis.test.ts > Tela 3 — KPIs (integração) > departamento inexistente → zeros, sem erro 3ms
+ ✓ tests/formatacao.test.ts > mascararCpf (RF12) > mostra só os 6 dígitos centrais 4ms
+ ✓ tests/formatacao.test.ts > mascararCpf (RF12) > aceita CPF já formatado 0ms
+ ✓ tests/formatacao.test.ts > mascararCpf (RF12) > nunca contém os dígitos inicial e final 1ms
+ ✓ tests/formatacao.test.ts > mascararCpf (RF12) > valor inválido null → traço 1ms
+ ✓ tests/formatacao.test.ts > mascararCpf (RF12) > valor inválido undefined → traço 0ms
+ ✓ tests/formatacao.test.ts > mascararCpf (RF12) > valor inválido  → traço 0ms
+ ✓ tests/formatacao.test.ts > mascararCpf (RF12) > valor inválido 123 → traço 0ms
+ ✓ tests/formatacao.test.ts > mascararCpf (RF12) > valor inválido 123456789012 → traço 0ms
+ ✓ tests/formatacao.test.ts > formatarData (RNF07) > converte ISO para dd/mm/aaaa 1ms
+ ✓ tests/formatacao.test.ts > formatarData (RNF07) > não sofre deslocamento de fuso (dia 1º continua dia 1º) 1ms
+ ✓ tests/formatacao.test.ts > formatarData (RNF07) > vazio ou inválido null → traço 0ms
+ ✓ tests/formatacao.test.ts > formatarData (RNF07) > vazio ou inválido undefined → traço 0ms
+ ✓ tests/formatacao.test.ts > formatarData (RNF07) > vazio ou inválido  → traço 0ms
+ ✓ tests/formatacao.test.ts > formatarData (RNF07) > vazio ou inválido 15/01/2020 → traço 0ms
+ ✓ tests/formatacao.test.ts > formatarMoeda / formatarPercentual > formata em reais 1ms
+ ✓ tests/formatacao.test.ts > formatarMoeda / formatarPercentual > null → traço 0ms
+ ✓ tests/formatacao.test.ts > formatarMoeda / formatarPercentual > percentual com 1 casa e vírgula 1ms
+ ✓ tests/formatacao.test.ts > formatarDuracao (RF13) > exemplo do critério de aceitação 0ms
+ ✓ tests/formatacao.test.ts > formatarDuracao (RF13) > singular 0ms
+ ✓ tests/formatacao.test.ts > formatarDuracao (RF13) > omite a parte zerada 0ms
+ ✓ tests/formatacao.test.ts > formatarDuracao (RF13) > menos de um mês 0ms
+ ✓ tests/formatacao.test.ts > valorOuTraco / simNao (RF11) > vazio null → traço 0ms
+ ✓ tests/formatacao.test.ts > valorOuTraco / simNao (RF11) > vazio undefined → traço 0ms
+ ✓ tests/formatacao.test.ts > valorOuTraco / simNao (RF11) > vazio  → traço 0ms
+ ✓ tests/formatacao.test.ts > valorOuTraco / simNao (RF11) > vazio     → traço 0ms
+ ✓ tests/formatacao.test.ts > valorOuTraco / simNao (RF11) > mantém valores preenchidos, inclusive 0 0ms
+ ✓ tests/formatacao.test.ts > valorOuTraco / simNao (RF11) > booleanos 0ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RF02: 'joao' encontra 'João' (sem acento e sem maiúscula) 73ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RF02: matrícula exata retorna somente aquela pessoa 24ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RF02: curingas do LIKE são tratados como texto literal 51ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RNF05: texto malicioso na busca não altera a consulta 24ms
+ ✓ tests/integracao/ficha.test.ts > Tela 2 — ficha (integração) > RF15: movimentações da mais recente para a mais antiga; a mais antiga é Admissão 506ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RF03: E entre filtros e OU dentro do mesmo filtro — confere com o oráculo em várias combinações 477ms
+ ✓ tests/integracao/ficha.test.ts > Tela 2 — ficha (integração) > RF15: desligado tem Desligamento como movimentação mais recente, na data de desligamento 221ms
+ ✓ tests/integracao/ficha.test.ts > Tela 2 — ficha (integração) > datas chegam como 'AAAA-MM-DD' e salário como número 10ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RF05: ordenação por admissão ascendente e descendente 20ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RF05: ordenação por nome ignora acentos e maiúsculas 20ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RF06: páginas sem repetição nem lacuna; última página com as linhas restantes 343ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RF06: página além do fim é ajustada para a última válida 13ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > RF09: filtro sem resultado devolve total 0 e página 1 19ms
+ ✓ tests/integracao/lista.test.ts > Tela 1 — lista (integração) > os valores de domínio em dominios.ts são iguais aos ENUMs do banco 6ms
+
+ Test Files  8 passed (8)
+      Tests  143 passed (143)
+   Start at  21:41:45
+   Duration  1.98s (tests 71%, import 18%, transform 5%, setup 3%, worker 3%)
+

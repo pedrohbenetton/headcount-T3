@@ -1,0 +1,32 @@
+ Container genia-programacao-db-1 Running 
+ Container genia-programacao-db-1 Waiting 
+ Container genia-programacao-db-1 Healthy 
+ Container genia-programacao-seed-run-e3d3aa82ba21 Creating 
+ Container genia-programacao-seed-run-e3d3aa82ba21 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /seed
+plugins: Faker-40.83.0
+collecting ... collected 19 items
+
+tests/test_seed.py::test_rf_s03_mesma_seed_gera_dados_identicos PASSED   [  5%]
+tests/test_seed.py::test_rf_s03_seeds_diferentes_geram_dados_diferentes PASSED [ 10%]
+tests/test_seed.py::test_rf_s01_quantidade_exata_em_varios_tamanhos PASSED [ 15%]
+tests/test_seed.py::test_quantidade_minima_rejeitada PASSED              [ 21%]
+tests/test_seed.py::test_proporcao_de_desligados_plausivel PASSED        [ 26%]
+tests/test_seed.py::test_rf_s01_contagem_no_banco PASSED                 [ 31%]
+tests/test_seed.py::test_rf_s04_idempotente_e_rf_s03_deterministico_no_banco PASSED [ 36%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[idade m\xednima na admiss\xe3o (16 est\xe1gio / 18 demais)] PASSED [ 42%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[sal\xe1rio fora da faixa do cargo] PASSED [ 47%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[gestor sem n\xedvel superior (exceto diretores sob o CEO)] PASSED [ 52%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[ciclo na hierarquia de gestores] PASSED [ 57%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[mais de uma raiz (pessoa sem gestor)] PASSED [ 63%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[n\xe3o desligado com gestor desligado] PASSED [ 68%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[primeira movimenta\xe7\xe3o n\xe3o \xe9 Admiss\xe3o na data de admiss\xe3o] PASSED [ 73%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[desligado sem movimenta\xe7\xe3o de Desligamento final (ou vice-versa)] PASSED [ 78%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[movimenta\xe7\xe3o fora do per\xedodo de v\xednculo] PASSED [ 84%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[contrato de est\xe1gio \u21d4 cargo de n\xedvel Estagi\xe1rio] PASSED [ 89%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[situa\xe7\xe3o atual difere da \xfaltima movimenta\xe7\xe3o] PASSED [ 94%]
+tests/test_seed.py::test_rf_s02_regras_de_consistencia[datas ap\xf3s a data de refer\xeancia] PASSED [100%]
+
+============================== 19 passed in 2.89s ==============================

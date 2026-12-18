@@ -1,0 +1,15 @@
+RNF03 — tempo de resposta com 5.000 colaboradores (seed=42, data de referência 2026-12-17)
+Data: 2026-12-17 · máquina de desenvolvimento · aplicação e banco em Docker (docker compose)
+Método: 1 requisição de aquecimento + 7 medições por URL; valor = mediana de time_total do curl
+Critério (PROJETO.md, RNF03): < 1 s
+
+HTTP   mediana   URL
+200    0.045804s /colaboradores
+200    0.117676s /colaboradores?q=silva
+200    0.062412s /colaboradores?departamento=1&departamento=3&contrato=CLT&regime=Remoto&ordem=admissao&dir=desc
+200    0.047751s /colaboradores?status=Ativo&status=Desligado&pagina=150
+200    0.045683s /colaboradores?ordem=cargo&por_pagina=100
+200    0.007938s /colaboradores/2500
+200    0.032352s /kpis
+200    0.314554s /kpis?de=2017-01&ate=2026-12
+200    0.051660s /kpis?de=2017-01&ate=2026-12&departamento=1&unidade=1
